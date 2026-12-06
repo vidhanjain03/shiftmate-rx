@@ -8,6 +8,14 @@ ADK, Agent Engine and Gemini Enterprise.
 
 ---
 
+## The app
+
+![Shiftmate Rx: the picker's phone and the live counter screen, with the bill naming who picked it](docs/app.png)
+
+## One shop, one moment
+
+![One owner at the counter, three pickers, four customers: how a shop runs with Shiftmate Rx](docs/shop.png)
+
 ## How a shop runs with it
 
 1. **The customer hands the parchi to a picker.** The picker reads it aloud into earphones ("naya parcha, Verma ji:
