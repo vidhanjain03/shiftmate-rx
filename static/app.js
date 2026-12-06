@@ -1702,17 +1702,41 @@ function dictateBtn(key, label) {
   return `<button type="button" class="btn ghost dictate ${on ? "on" : ""}" data-dictate="${key}" aria-pressed="${on}">${micIcon}${on ? "Listening…" : esc(label)}</button>`;
 }
 
+// Demo only: the server shares the counter token so hackathon reviewers can sign in. Off in a real shop.
+let reviewerToken = null;
+let reviewerTokenAsked = false;
+async function loadReviewerToken() {
+  if (reviewerTokenAsked) return;
+  reviewerTokenAsked = true;
+  try {
+    const r = await fetch("/api/demo/reviewer-token");
+    if (r.ok) { reviewerToken = (await r.json()).token || null; render(); }
+  } catch (_) {}
+}
+
 function renderLogin(title) {
+  loadReviewerToken();
   return `
     <section class="login">
       <h1>${esc(title)}</h1>
-      <p>Billing, stock and approvals happen here, never on a picker's phone. Enter the counter token from the server.</p>
+      <p>Billing, stock, approvals and the owner's questions happen here, never on a picker's phone. Sign in with the counter token.</p>
+      <p class="login-note">In a real shop, this token is created for the owner when the app is set up. It is kept secret in Google Secret Manager and only the owner and pharmacist have it. Pickers' phones never get it.</p>
       ${ui.counterError ? `<p class="error">${esc(ui.counterError)}</p>` : ""}
       <form id="counter-token-form" class="login-row">
         <label class="sr-only" for="counter-token-input">Counter token</label>
         <input type="password" id="counter-token-input" placeholder="Counter token" autocomplete="off">
         <button type="submit" class="btn primary">Sign in</button>
       </form>
+      ${reviewerToken ? `
+      <div class="reviewer-box" role="note">
+        <div class="rb-head">For hackathon reviewers</div>
+        <p>So you can try the counter, this demo shows its token here. In a real shop it never appears on this screen.</p>
+        <div class="rb-row">
+          <code id="reviewer-token">${esc(reviewerToken)}</code>
+          <button type="button" class="btn ghost small" id="btn-copy-token">Copy</button>
+          <button type="button" class="btn primary small" id="btn-use-token">Sign in with it</button>
+        </div>
+      </div>` : ""}
     </section>`;
 }
 
@@ -2753,6 +2777,17 @@ function bindEvents() {
   bindStoreEvents();
   ACTIONS["notice-close"] = () => { ui.counterNotice = ""; render(); };
 
+  const copyBtn = document.getElementById("btn-copy-token");
+  if (copyBtn) copyBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText(reviewerToken); copyBtn.textContent = "Copied"; }
+    catch (_) { const r = document.createRange(); r.selectNodeContents(document.getElementById("reviewer-token")); getSelection().removeAllRanges(); getSelection().addRange(r); copyBtn.textContent = "Selected: press Ctrl+C"; }
+  };
+  const useBtn = document.getElementById("btn-use-token");
+  if (useBtn) useBtn.onclick = () => {
+    const inp = document.getElementById("counter-token-input");
+    if (inp) inp.value = reviewerToken;
+    document.getElementById("counter-token-form").requestSubmit();
+  };
   const counterForm = document.getElementById("counter-token-form");
   if (counterForm) {
     counterForm.onsubmit = async (e) => {

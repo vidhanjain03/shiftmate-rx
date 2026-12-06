@@ -71,6 +71,10 @@ python main.py              # open http://localhost:8000
 Without a key the app runs in **Interactive Simulator Mode**: the same orchestrator, rules, stock and billing code,
 with typed lines or browser speech in place of Gemini Live. The console prints a counter token for the Counter tab.
 
+**Reviewers:** the Counter, Store and owner screens need the counter token. In this demo the Counter sign-in screen
+shows it in a box marked "For hackathon reviewers", with *Copy* and *Sign in with it*. In a real shop the token lives
+only in Secret Manager: set `SHIFTMATE_SHOW_REVIEWER_TOKEN=0` (or `SHIFTMATE_DEMO_MODE=0`) and it is never shown or served.
+
 ```bash
 python eval_runner.py       # the 28 safety scenarios, 3 runs each
 ```

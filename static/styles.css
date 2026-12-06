@@ -608,3 +608,11 @@ table { width: 100%; border-collapse: collapse; }
 .bill-staff { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; color: var(--ink-2); margin: -2px 0 10px; }
 .bill-staff b { color: var(--ink); font-weight: 600; }
 .bills-table .c-bill .code { white-space: nowrap; }
+
+/* Counter sign-in: real-shop note and the reviewer-only token */
+.login-note { font-size: 14px; color: var(--ink-2); }
+.reviewer-box { margin-top: 18px; border: 1.5px dashed #c98a00; background: #fff8e8; border-radius: 12px; padding: 12px 14px; }
+.reviewer-box .rb-head { font-weight: 700; color: #7a5200; margin-bottom: 4px; }
+.reviewer-box p { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
+.reviewer-box .rb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.reviewer-box code { font-size: 15px; background: #fff; border: 1px solid #ead9b0; border-radius: 8px; padding: 6px 10px; user-select: all; word-break: break-all; }

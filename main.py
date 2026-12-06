@@ -279,6 +279,14 @@ async def list_pickers() -> dict[str, Any]:
     return {"pickers": orchestrator.pharmacy.list_pickers(), "demo_mode": config.DEMO_MODE}
 
 
+@app.get("/api/demo/reviewer-token")
+async def reviewer_token() -> dict[str, Any]:
+    """Demo only: lets a hackathon reviewer sign in to the Counter. Off when SHIFTMATE_SHOW_REVIEWER_TOKEN=0 or demo mode is off."""
+    if not config.SHOW_REVIEWER_TOKEN:
+        raise HTTPException(status_code=404, detail="Not available")
+    return {"token": config.SUPERVISOR_TOKEN}
+
+
 @app.get("/api/capabilities")
 async def get_capabilities() -> dict[str, Any]:
     return capabilities.manifest_json()

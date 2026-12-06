@@ -97,6 +97,9 @@ DEMO_MODE = os.getenv("SHIFTMATE_DEMO_MODE", "1").strip() not in ("0", "false", 
 _counter_env = (os.getenv("COUNTER_TOKEN", "") or os.getenv("SUPERVISOR_TOKEN", "")).strip()
 SUPERVISOR_TOKEN = _counter_env or secrets.token_urlsafe(12)
 SUPERVISOR_TOKEN_GENERATED = not _counter_env
+# Hackathon reviewers only: show the counter token on the Counter sign-in screen so a judge can try it.
+# A real shop sets SHIFTMATE_SHOW_REVIEWER_TOKEN=0 (and SHIFTMATE_DEMO_MODE=0); the token then never leaves the server.
+SHOW_REVIEWER_TOKEN = DEMO_MODE and os.getenv("SHIFTMATE_SHOW_REVIEWER_TOKEN", "1").strip() not in ("0", "false", "no")
 # Signs picker session tokens (session_id + picker_id) so a client cannot claim another identity.
 SESSION_SECRET = os.getenv("SHIFTMATE_SESSION_SECRET", "").strip() or secrets.token_hex(16)
 
