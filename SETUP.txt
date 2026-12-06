@@ -1,0 +1,119 @@
+================================================================================
+SHIFTMATE RX: VOICE PICKING, REAL-TIME STOCK AND ONE-CLICK COUNTER BILLING
+================================================================================
+
+1. QUICK START (WINDOWS)
+------------------------
+From this folder:
+
+Install dependencies once:
+    py -m pip install -r requirements.txt
+
+Optional - enable live Gemini native audio:
+    Copy .env.example to .env and set GEMINI_API_KEY=your_key_here
+    (Without a key the app runs in Interactive Simulator Mode: the same orchestrator,
+     policy engine, inventory and billing code, with browser speech.)
+
+Start the app:
+    py main.py
+    (or double-click run.bat)
+    The console prints a COUNTER TOKEN for this run (or set COUNTER_TOKEN in .env).
+
+Open in browser:
+    http://localhost:8000
+    Tab 1 "Picker": speak or click the demo phrases (Ramesh, RX-1042).
+    Tab 2 "Counter": paste the counter token. The Rx board updates live as picks are
+           confirmed; approve held picks and press "Verify & Bill".
+    Tip: open the Counter tab in a second browser window next to the Picker tab to
+         see items arrive in real time.
+    Owner: on the Counter tab press "Ask about the shop" and ask by voice (or type):
+           "aaj ki sale kitni hui", "Ramesh ne aaj kya pick kiya", "is hafte ki sale",
+           "bill 5001 dikhao", "insulin kitna bacha hai", "kya expire hone wala hai".
+           Answers come only from the shop's records; nothing is changed from there.
+           It needs the counter token, so the picker's phone can't open it, and the
+           picker's own voice agent refuses sale / hisaab / "kisne kitna becha" questions.
+           It is a separate Gemini Live session: it counts against the same Live budget
+           and closes itself after 3 minutes of silence (10 minutes at most).
+
+Demo date: the seeded batches include an expired and a near-expiry batch relative to
+2026-12-03. Set SHIFTMATE_TODAY=2026-12-03 in .env to keep those cases on any date.
+
+Run the offline evaluation harness (pass^k, red-team checks):
+    py eval_runner.py
+    (28 scenarios x 3 through the deterministic simulator + the real trust layer,
+     inventory and billing code paths. They verify guardrails, not Gemini dialogue
+     quality. The "plain model reference" figure is an illustrative design estimate,
+     not a measured run - say so if you show it.)
+
+Health and traces:
+    http://localhost:8000/ready          store, inventory, Gemini, outbox backlog, recent failures
+    logs/shiftmate.jsonl                 structured logs with session / turn / trace / tool-call IDs
+    data/shiftmate_rx.db                 audit, events, checkpoints, approvals, outbox (delete to reset)
+    data/pharmacy_state.runtime.json     live stock, picks and bills (delete to reset the store)
+    PHARMACY_PLAN.md                     the technical and execution plan
+    ARCHITECTURE.md, CAPABILITIES.md     how it is built; what each tool can and cannot do
+
+Demo mode (default) enables Reset, the eval button and the customer-voice /
+2nd-listener / inventory-outage toggles. Set SHIFTMATE_DEMO_MODE=0 for a pilot:
+toggles off, picker PINs required (demo PINs 1111 / 2222).
+
+Shift-end learning is saved to data/memory_store.learned.json (the seed file
+data/memory_store.json is never modified). Delete the .learned.json file to reset memory.
+
+
+1b. RUN ON GOOGLE CLOUD (CLOUD RUN + GEMINI 3.8 LIVE ON VERTEX AI)
+-------------------------------------------------------------------
+Open Google Cloud Shell (console.cloud.google.com, the >_ icon), upload this folder as a zip, unzip, cd into it:
+    bash deploy/budget.sh  <PROJECT_ID>     (once: email alerts at 25/50/75/90% of $100)
+    bash deploy/deploy.sh  <PROJECT_ID>     (build + deploy; prints the URL and the counter token)
+Re-run deploy.sh after any code change. Emergency stop: bash deploy/stop.sh (or --delete).
+Region asia-south1 (Mumbai) for both Cloud Run and Gemini 3.8 Live. One instance max, scales to zero.
+State (stock, picks, bills) resets when the instance restarts - press Reset or reload for a clean demo.
+Logs: gcloud run services logs read shiftmate-rx --region asia-south1 --limit 50
+Live spend guard: MAX_LIVE_SESSIONS / MAX_LIVE_MINUTES_PER_SESSION / MAX_LIVE_MINUTES_PER_DAY / MAX_LIVE_USD_PER_DAY.
+Idle tabs are disconnected after 10 min (picker) / 45 min (counter) so the server can scale to zero.
+/ready shows live_budget (minutes used today).
+
+
+1c. SCREENS
+-----------
+Picker   : the picker's phone. Voice first; every action also has a button (Pick, Confirm, Remove, Mark as done).
+           New prescription for a walk-in customer: say "Naya parcha, Sharma ji: paracetamol 650 do strip" and
+           then "haan", or tap New prescription. It opens on that phone and shows on the counter, marked
+           "From <picker>'s phone" so the pharmacist checks the paper parchi at billing.
+           Language: no setting per person. Gemini replies in whatever the picker speaks (Hindi, Tamil, English,
+           mixed), and the app's own read-backs follow the language detected from their words.
+Counter  : approvals and billing; New prescription (type or dictate the medicines, it goes to the picker's phone);
+           Quick sale (over-the-counter only, loose tablets or packs, priced from MRP). Remove an item the
+           customer doesn't want before billing: it goes back to stock.
+Store    : Stock (search, batches, receive stock, add a medicine), Bills (search and filter every bill, process
+           returns), Day's sales (print), Expiry (30/60/90-day window, send back to supplier).
+Insights : speed, cost, safety tests, activity log, learned names.
+Sample history: SHIFTMATE_SEED_HISTORY=1 adds 6 past days of sample bills (marked "Sample") for the demo.
+
+
+2. WHERE TO EDIT
+----------------
+- agent/config.py            -> Model names, policy limits (value cap, near-expiry days,
+                                undo window), unsafe-intent and compliance phrases,
+                                system prompt, pricing.
+- data/pharmacy_data.json    -> Drugs (strength, schedule, LASA group, price, GST),
+                                batches (expiry, rack, stock), prescriptions, pickers,
+                                compliance instructions.
+- data/memory_store.json     -> (seed, read-only) picker nicknames ("bukhar wali 650"
+                                -> PCM-650, "para" -> PCM-650), pronunciation corrections.
+- agent/entity_resolver.py   -> Drug / strength / quantity / expiry parsing, Hindi and
+                                Tamil number words, look-alike handling.
+- agent/orchestrator.py      -> Workflow, transcript rule layer, compliance obligations,
+                                tool router, commit, billing, counter view.
+- agent/trust_layer.py       -> Policy R1-R17, read-back token + undo, speaker gate,
+                                second listener, pharmacist approvals.
+- agent/pharmacy_systems.py  -> Mock inventory / billing adapter (swap for the real one).
+- agent/shop_ops.py          -> Stock, receiving, counter sales, returns, expiry, bills register, day report.
+- agent/counter_ops.py       -> Remove item (voice/tap), tap-to-pick, new prescriptions, dictation parsing.
+- agent/voice_gateway.py     -> Gemini Live relay + simulator engine.
+- static/app.js              -> Picker device and Counter screen.
+- agent/owner_tools.py       -> Owner's read-only tools: sales, staff activity, bills, stock,
+                                expiry, pending work.
+- agent/owner_voice.py       -> Owner's Gemini Live session (/ws-owner) + typed fallback.
+================================================================================

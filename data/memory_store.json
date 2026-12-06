@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "nicknames": {
+    "pick_ramesh": {
+      "bukhar wali 650": {"drug_id": "PCM-650", "site": "store_1", "zone": "Main dispensary", "confirmed_days": 4, "active": true},
+      "amoxy 500": {"drug_id": "AMX-500", "site": "store_1", "zone": "Main dispensary", "confirmed_days": 2, "active": true}
+    },
+    "pick_murugan": {
+      "kaichal maathirai": {"drug_id": "PCM-650", "site": "store_1", "zone": "Main dispensary", "confirmed_days": 5, "active": true},
+      "para": {"drug_id": "PCM-650", "site": "store_1", "zone": "Main dispensary", "confirmed_days": 3, "active": true}
+    }
+  },
+  "corrections": {
+    "pick_ramesh": [
+      {"heard": "azithro mison", "meant": "AZI-500", "count": 3}
+    ],
+    "pick_murugan": [
+      {"heard": "amoxi cillin", "meant": "AMX-500", "count": 2}
+    ]
+  },
+  "playbook": [],
+  "history_snapshots": []
+}

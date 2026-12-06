@@ -1,0 +1,2 @@
+google-adk>=2.16
+google-cloud-secret-manager>=2.20

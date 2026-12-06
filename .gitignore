@@ -1,0 +1,13 @@
+.env
+__pycache__/
+logs/
+data/shiftmate_rx.db*
+data/pharmacy_state.runtime.*
+data/memory_store.learned.json
+data/*.corrupt.json
+data/evidence/
+.venv/
+venv/
+*.pyc
+.DS_Store
+*.zip

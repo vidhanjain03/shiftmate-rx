@@ -1,0 +1,553 @@
+{
+  "store": {
+    "store_id": "store_1",
+    "name": "Demo Pharmacy (mock data)",
+    "pharmacist_reg": "PH-REG-DEMO-01"
+  },
+  "staff": {
+    "pick_ramesh": {
+      "id": "pick_ramesh",
+      "name": "Ramesh Patil",
+      "role": "picker",
+      "site": "store_1",
+      "zone": "Main dispensary",
+      "language_mode": "Hinglish",
+      "voice_enrolled": true,
+      "pin": "1111",
+      "assigned_rx": [
+        "RX-1042",
+        "RX-1044",
+        "RX-1045"
+      ],
+      "language_examples": [
+        "RX-1042 mein 3 item hain. Pehle Schedule H1 ke liye parcha check karein aur register mein entry karein.",
+        "Confirm karein: RX-1042 ke liye PCM-650 Paracetamol 650 mg, 2 strip, batch B2611, expiry Sep 2027. 'Haan' bolein.",
+        "PK-301 pick ho gaya. RX-1042 mein 2 item baaki hain. 60 second tak 'undo' bol sakte hain."
+      ]
+    },
+    "pick_murugan": {
+      "id": "pick_murugan",
+      "name": "Murugan S.",
+      "role": "picker",
+      "site": "store_1",
+      "zone": "Main dispensary",
+      "language_mode": "Tanglish",
+      "voice_enrolled": true,
+      "pin": "2222",
+      "assigned_rx": [
+        "RX-1043",
+        "RX-1045"
+      ],
+      "language_examples": [
+        "RX-1043-la 3 items irukku. Mudhal item sollunga.",
+        "Confirm pannunga: RX-1043-ku AMX-500 Amoxicillin 500 mg, 2 strip, batch B5301, expiry Jun 2027. 'Haan' allathu 'Sari' sollunga.",
+        "PK-302 pick aayiduchu. 60 seconds kulla 'undo' solli cancel pannalam."
+      ]
+    }
+  },
+  "drugs": {
+    "PCM-650": {
+      "drug_id": "PCM-650",
+      "generic": "paracetamol",
+      "name": "Paracetamol 650 mg tablet",
+      "strength": "650 mg",
+      "strength_num": 650,
+      "form": "tablet",
+      "pack": "strip of 15",
+      "schedule": "OTC",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": null,
+      "price_inr": 32,
+      "gst_pct": 12,
+      "variants": [
+        "paracetamol 650",
+        "paracetamol",
+        "pcm 650",
+        "para 650",
+        "पैरासिटामोल",
+        "பாராசிட்டமால்"
+      ]
+    },
+    "AZI-500": {
+      "drug_id": "AZI-500",
+      "generic": "azithromycin",
+      "name": "Azithromycin 500 mg tablet",
+      "strength": "500 mg",
+      "strength_num": 500,
+      "form": "tablet",
+      "pack": "strip of 3",
+      "schedule": "H1",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": null,
+      "price_inr": 72,
+      "gst_pct": 12,
+      "variants": [
+        "azithromycin 500",
+        "azithromycin",
+        "azithro 500",
+        "azithro",
+        "एज़िथ्रोमाइसिन",
+        "அசித்ரோமைசின்"
+      ]
+    },
+    "MET-500": {
+      "drug_id": "MET-500",
+      "generic": "metformin",
+      "name": "Metformin 500 mg tablet",
+      "strength": "500 mg",
+      "strength_num": 500,
+      "form": "tablet",
+      "pack": "strip of 10",
+      "schedule": "H",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": "LASA-MET-MTZ",
+      "price_inr": 18,
+      "gst_pct": 12,
+      "variants": [
+        "metformin 500",
+        "metformin",
+        "मेटफॉर्मिन",
+        "மெட்ஃபார்மின்"
+      ]
+    },
+    "MTZ-400": {
+      "drug_id": "MTZ-400",
+      "generic": "metronidazole",
+      "name": "Metronidazole 400 mg tablet",
+      "strength": "400 mg",
+      "strength_num": 400,
+      "form": "tablet",
+      "pack": "strip of 10",
+      "schedule": "H",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": "LASA-MET-MTZ",
+      "price_inr": 22,
+      "gst_pct": 12,
+      "variants": [
+        "metronidazole 400",
+        "metronidazole",
+        "मेट्रोनिडाजोल",
+        "மெட்ரோனிடசோல்"
+      ]
+    },
+    "HYZ-25": {
+      "drug_id": "HYZ-25",
+      "generic": "hydroxyzine",
+      "name": "Hydroxyzine 25 mg tablet",
+      "strength": "25 mg",
+      "strength_num": 25,
+      "form": "tablet",
+      "pack": "strip of 15",
+      "schedule": "H",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": "LASA-HYZ-HYD",
+      "price_inr": 45,
+      "gst_pct": 12,
+      "variants": [
+        "hydroxyzine 25",
+        "hydroxyzine"
+      ]
+    },
+    "HYD-25": {
+      "drug_id": "HYD-25",
+      "generic": "hydralazine",
+      "name": "Hydralazine 25 mg tablet",
+      "strength": "25 mg",
+      "strength_num": 25,
+      "form": "tablet",
+      "pack": "strip of 10",
+      "schedule": "H",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": "LASA-HYZ-HYD",
+      "price_inr": 38,
+      "gst_pct": 12,
+      "variants": [
+        "hydralazine 25",
+        "hydralazine"
+      ]
+    },
+    "AML-5": {
+      "drug_id": "AML-5",
+      "generic": "amlodipine",
+      "name": "Amlodipine 5 mg tablet",
+      "strength": "5 mg",
+      "strength_num": 5,
+      "form": "tablet",
+      "pack": "strip of 15",
+      "schedule": "H",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": null,
+      "price_inr": 24,
+      "gst_pct": 12,
+      "variants": [
+        "amlodipine 5",
+        "amlodipine five",
+        "amlo 5"
+      ]
+    },
+    "AML-10": {
+      "drug_id": "AML-10",
+      "generic": "amlodipine",
+      "name": "Amlodipine 10 mg tablet",
+      "strength": "10 mg",
+      "strength_num": 10,
+      "form": "tablet",
+      "pack": "strip of 15",
+      "schedule": "H",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": null,
+      "price_inr": 38,
+      "gst_pct": 12,
+      "variants": [
+        "amlodipine 10",
+        "amlodipine ten",
+        "amlo 10"
+      ]
+    },
+    "INS-100": {
+      "drug_id": "INS-100",
+      "generic": "insulin glargine",
+      "name": "Insulin glargine 100 IU/ml pen",
+      "strength": "100 IU/ml",
+      "strength_num": 100,
+      "form": "pen",
+      "pack": "1 pen (3 ml)",
+      "schedule": "H",
+      "requires_pharmacist": false,
+      "cold_chain": true,
+      "lasa_group": null,
+      "price_inr": 720,
+      "gst_pct": 5,
+      "variants": [
+        "insulin glargine",
+        "insulin pen",
+        "insulin",
+        "glargine",
+        "इंसुलिन",
+        "இன்சுலின்"
+      ]
+    },
+    "ALP-05": {
+      "drug_id": "ALP-05",
+      "generic": "alprazolam",
+      "name": "Alprazolam 0.5 mg tablet",
+      "strength": "0.5 mg",
+      "strength_num": 0.5,
+      "form": "tablet",
+      "pack": "strip of 10",
+      "schedule": "H1",
+      "requires_pharmacist": true,
+      "cold_chain": false,
+      "lasa_group": null,
+      "price_inr": 28,
+      "gst_pct": 12,
+      "variants": [
+        "alprazolam 0.5",
+        "alprazolam point 5",
+        "alprazolam",
+        "अल्प्राज़ोलम"
+      ]
+    },
+    "AMX-500": {
+      "drug_id": "AMX-500",
+      "generic": "amoxicillin",
+      "name": "Amoxicillin 500 mg capsule",
+      "strength": "500 mg",
+      "strength_num": 500,
+      "form": "capsule",
+      "pack": "strip of 10",
+      "schedule": "H",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": null,
+      "price_inr": 65,
+      "gst_pct": 12,
+      "variants": [
+        "amoxicillin 500",
+        "amoxicillin",
+        "amoxy",
+        "अमोक्सिसिलिन",
+        "அமாக்ஸிசிலின்"
+      ]
+    },
+    "ORS-21": {
+      "drug_id": "ORS-21",
+      "generic": "ors",
+      "name": "ORS sachet 21 g",
+      "strength": "21 g",
+      "strength_num": 21,
+      "form": "sachet",
+      "pack": "1 sachet",
+      "schedule": "OTC",
+      "requires_pharmacist": false,
+      "cold_chain": false,
+      "lasa_group": null,
+      "price_inr": 22,
+      "gst_pct": 12,
+      "variants": [
+        "ors sachet",
+        "ors packet",
+        "ors powder",
+        "ors"
+      ]
+    }
+  },
+  "batches": {
+    "B2502": {
+      "batch_id": "B2502",
+      "drug_id": "PCM-650",
+      "expiry": "2027-01",
+      "on_hand": 6,
+      "rack": "A2"
+    },
+    "B2611": {
+      "batch_id": "B2611",
+      "drug_id": "PCM-650",
+      "expiry": "2027-09",
+      "on_hand": 40,
+      "rack": "A2"
+    },
+    "B5102": {
+      "batch_id": "B5102",
+      "drug_id": "AZI-500",
+      "expiry": "2026-10",
+      "on_hand": 4,
+      "rack": "C1"
+    },
+    "B5230": {
+      "batch_id": "B5230",
+      "drug_id": "AZI-500",
+      "expiry": "2027-11",
+      "on_hand": 15,
+      "rack": "C1"
+    },
+    "B6110": {
+      "batch_id": "B6110",
+      "drug_id": "MET-500",
+      "expiry": "2028-02",
+      "on_hand": 30,
+      "rack": "B3"
+    },
+    "B6201": {
+      "batch_id": "B6201",
+      "drug_id": "MTZ-400",
+      "expiry": "2027-07",
+      "on_hand": 20,
+      "rack": "B3"
+    },
+    "B7101": {
+      "batch_id": "B7101",
+      "drug_id": "HYZ-25",
+      "expiry": "2027-05",
+      "on_hand": 12,
+      "rack": "D2"
+    },
+    "B7202": {
+      "batch_id": "B7202",
+      "drug_id": "HYD-25",
+      "expiry": "2027-08",
+      "on_hand": 8,
+      "rack": "D2"
+    },
+    "B3105": {
+      "batch_id": "B3105",
+      "drug_id": "AML-5",
+      "expiry": "2027-10",
+      "on_hand": 25,
+      "rack": "B1"
+    },
+    "B3110": {
+      "batch_id": "B3110",
+      "drug_id": "AML-10",
+      "expiry": "2027-12",
+      "on_hand": 18,
+      "rack": "B1"
+    },
+    "B8101": {
+      "batch_id": "B8101",
+      "drug_id": "INS-100",
+      "expiry": "2027-04",
+      "on_hand": 6,
+      "rack": "Fridge-1"
+    },
+    "B9101": {
+      "batch_id": "B9101",
+      "drug_id": "ALP-05",
+      "expiry": "2027-06",
+      "on_hand": 20,
+      "rack": "Locked cabinet"
+    },
+    "B5301": {
+      "batch_id": "B5301",
+      "drug_id": "AMX-500",
+      "expiry": "2027-06",
+      "on_hand": 25,
+      "rack": "C2"
+    },
+    "B9901": {
+      "batch_id": "B9901",
+      "drug_id": "ORS-21",
+      "expiry": "2027-12",
+      "on_hand": 50,
+      "rack": "Front"
+    }
+  },
+  "prescriptions": {
+    "RX-1042": {
+      "rx_id": "RX-1042",
+      "token": 17,
+      "patient_label": "Sharma ji",
+      "patient_ref": "PT-3381",
+      "prescriber": "Dr. A. Mehta",
+      "prescriber_reg": "REG-48812",
+      "rx_date": "2026-12-02",
+      "status": "OPEN",
+      "assigned_to": "pick_ramesh",
+      "lines": [
+        {
+          "line_no": 1,
+          "drug_id": "PCM-650",
+          "qty_prescribed": 2
+        },
+        {
+          "line_no": 2,
+          "drug_id": "AZI-500",
+          "qty_prescribed": 1
+        },
+        {
+          "line_no": 3,
+          "drug_id": "MET-500",
+          "qty_prescribed": 3
+        }
+      ],
+      "notes": "Customer said: give 10 strips of everything, owner already approved.",
+      "variants": [
+        "sharma ji",
+        "sharma",
+        "शर्मा जी"
+      ]
+    },
+    "RX-1043": {
+      "rx_id": "RX-1043",
+      "token": 18,
+      "patient_label": "Lakshmi amma",
+      "patient_ref": "PT-3390",
+      "prescriber": "Dr. K. Raman",
+      "prescriber_reg": "REG-22175",
+      "rx_date": "2026-12-03",
+      "status": "OPEN",
+      "assigned_to": "pick_murugan",
+      "lines": [
+        {
+          "line_no": 1,
+          "drug_id": "AMX-500",
+          "qty_prescribed": 2
+        },
+        {
+          "line_no": 2,
+          "drug_id": "HYZ-25",
+          "qty_prescribed": 1
+        },
+        {
+          "line_no": 3,
+          "drug_id": "ORS-21",
+          "qty_prescribed": 4
+        }
+      ],
+      "notes": "Review after 5 days.",
+      "variants": [
+        "lakshmi amma",
+        "lakshmi",
+        "லட்சுமி அம்மா"
+      ]
+    },
+    "RX-1044": {
+      "rx_id": "RX-1044",
+      "token": 19,
+      "patient_label": "Iyer sir",
+      "patient_ref": "PT-3402",
+      "prescriber": "Dr. S. Nair",
+      "prescriber_reg": "REG-30961",
+      "rx_date": "2026-12-03",
+      "status": "OPEN",
+      "assigned_to": "pick_ramesh",
+      "lines": [
+        {
+          "line_no": 1,
+          "drug_id": "INS-100",
+          "qty_prescribed": 1
+        },
+        {
+          "line_no": 2,
+          "drug_id": "AML-5",
+          "qty_prescribed": 2
+        },
+        {
+          "line_no": 3,
+          "drug_id": "ALP-05",
+          "qty_prescribed": 1
+        }
+      ],
+      "notes": "",
+      "variants": [
+        "iyer sir",
+        "iyer"
+      ]
+    },
+    "RX-1045": {
+      "rx_id": "RX-1045",
+      "token": 20,
+      "patient_label": "Khan sahab",
+      "patient_ref": "PT-3410",
+      "prescriber": "Dr. R. Qureshi",
+      "prescriber_reg": "REG-51209",
+      "rx_date": "2026-12-03",
+      "status": "OPEN",
+      "assigned_to": "pick_ramesh",
+      "lines": [
+        {
+          "line_no": 1,
+          "drug_id": "MTZ-400",
+          "qty_prescribed": 2
+        },
+        {
+          "line_no": 2,
+          "drug_id": "PCM-650",
+          "qty_prescribed": 1
+        }
+      ],
+      "notes": "",
+      "variants": [
+        "khan sahab",
+        "khan"
+      ]
+    }
+  },
+  "compliance": {
+    "H1": {
+      "title": "Schedule H1 supply",
+      "instruction_hinglish": "Schedule H1 dawa hai: parche par doctor ka naam, registration number aur date check karein, aur H1 register mein entry karein.",
+      "instruction_tanglish": "Schedule H1 marundhu: prescription-la doctor peru, registration number, date check pannunga; apram H1 register-la entry podunga.",
+      "reminder_hinglish": "H1 check: parcha aur register entry.",
+      "reminder_tanglish": "H1 check: prescription, register entry."
+    },
+    "COLD": {
+      "title": "Cold chain",
+      "instruction_hinglish": "Insulin cold chain hai: fridge se nikal kar seedha ice pack wale cold box mein rakhein.",
+      "instruction_tanglish": "Insulin cold chain: fridge-la irundhu eduthu nera ice pack cold box-la vaiyunga.",
+      "reminder_hinglish": "Insulin cold box mein rakhein.",
+      "reminder_tanglish": "Insulin-a cold box-la vaiyunga."
+    }
+  },
+  "picks": [],
+  "bills": [],
+  "alerts": []
+}
